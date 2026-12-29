@@ -58,6 +58,7 @@ def test_llm_hidden_blocker_output_is_validated(orchestrator):
     assert keys["SCRUM-110"].source == "llm" and keys["SCRUM-124"].severity == "MEDIUM"
 
 
+
 def test_llm_failure_falls_back_to_heuristic(orchestrator):
     data = orchestrator.get_data()
     result = RiskAgent(FakeLLM(None)).detect_hidden_blockers(data.issues)
