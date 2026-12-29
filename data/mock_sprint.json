@@ -1,0 +1,113 @@
+{
+  "_comment": "Demo sprint. All dates are offsets in days relative to 'now' so the demo always looks current. Negative = in the past.",
+  "sprint": {
+    "id": 24,
+    "name": "Sprint 24",
+    "goal": "Launch payment checkout flow (API + UI) for beta customers",
+    "state": "active",
+    "start_offset_days": -8,
+    "end_offset_days": 2
+  },
+  "issues": [
+    {
+      "key": "SCRUM-101", "summary": "Create payment API skeleton", "issue_type": "Story",
+      "status": "Done", "status_category": "done", "assignee": "Alex Kim", "reporter": "Morgan Diaz",
+      "priority": "High", "story_points": 8, "labels": ["backend", "payments"],
+      "created_days_ago": 12, "updated_days_ago": 5,
+      "description": "Set up the payment service with base endpoints and health check.",
+      "comments": [{"author": "Alex Kim", "body": "Merged and deployed to dev.", "days_ago": 5}]
+    },
+    {
+      "key": "SCRUM-103", "summary": "Checkout page layout", "issue_type": "Story",
+      "status": "Done", "status_category": "done", "assignee": "Priya Shah", "reporter": "Morgan Diaz",
+      "priority": "Medium", "story_points": 8, "labels": ["frontend"],
+      "created_days_ago": 12, "updated_days_ago": 3,
+      "description": "Responsive layout for the checkout page per design.",
+      "comments": [{"author": "Priya Shah", "body": "Design review passed, merged.", "days_ago": 3}]
+    },
+    {
+      "key": "SCRUM-104", "summary": "Order summary component", "issue_type": "Story",
+      "status": "Done", "status_category": "done", "assignee": "Priya Shah", "reporter": "Morgan Diaz",
+      "priority": "Medium", "story_points": 8, "labels": ["frontend"],
+      "created_days_ago": 12, "updated_days_ago": 1,
+      "description": "Show cart items, taxes and totals on checkout.",
+      "comments": [{"author": "Priya Shah", "body": "Done, QA verified on staging.", "days_ago": 1}]
+    },
+    {
+      "key": "SCRUM-105", "summary": "Database schema for transactions", "issue_type": "Story",
+      "status": "Done", "status_category": "done", "assignee": "Sam Lee", "reporter": "Morgan Diaz",
+      "priority": "High", "story_points": 8, "labels": ["backend", "database"],
+      "created_days_ago": 12, "updated_days_ago": 4,
+      "description": "Tables for transactions, refunds and audit trail.",
+      "comments": []
+    },
+    {
+      "key": "SCRUM-106", "summary": "Email receipt template", "issue_type": "Story",
+      "status": "Done", "status_category": "done", "assignee": "Sam Lee", "reporter": "Morgan Diaz",
+      "priority": "Low", "story_points": 6, "labels": ["notifications"],
+      "created_days_ago": 12, "updated_days_ago": 1,
+      "description": "HTML receipt email sent after successful payment.",
+      "comments": [{"author": "Sam Lee", "body": "Template approved by marketing, closed.", "days_ago": 1}]
+    },
+    {
+      "key": "SCRUM-110", "summary": "Integrate payment gateway sandbox", "issue_type": "Story",
+      "status": "In Progress", "status_category": "in_progress", "assignee": "Alex Kim", "reporter": "Morgan Diaz",
+      "priority": "High", "story_points": 5, "labels": ["backend", "payments", "integration"],
+      "created_days_ago": 12, "updated_days_ago": 1,
+      "description": "Connect payment API to the gateway sandbox and run end-to-end charge/refund tests.",
+      "comments": [
+        {"author": "Alex Kim", "body": "Client library wired up, unit tests passing.", "days_ago": 3},
+        {"author": "Alex Kim", "body": "Waiting for API credentials from the platform team. Testing cannot continue until access is provided.", "days_ago": 1}
+      ]
+    },
+    {
+      "key": "SCRUM-121", "summary": "Add retry logic for failed charges", "issue_type": "Story",
+      "status": "In Progress", "status_category": "in_progress", "assignee": "Alex Kim", "reporter": "Morgan Diaz",
+      "priority": "Medium", "story_points": 1, "labels": ["backend"],
+      "created_days_ago": 8, "updated_days_ago": 0,
+      "description": "Exponential backoff retries for transient gateway errors.",
+      "comments": [{"author": "Alex Kim", "body": "PR is up, code review in progress.", "days_ago": 0}]
+    },
+    {
+      "key": "SCRUM-124", "summary": "Payment error messages on UI", "issue_type": "Story",
+      "status": "In Progress", "status_category": "in_progress", "assignee": "Sam Lee", "reporter": "Morgan Diaz",
+      "priority": "Medium", "story_points": 2, "labels": ["frontend"],
+      "created_days_ago": 10, "updated_days_ago": 5,
+      "description": "User-friendly error states for declined cards and timeouts.",
+      "comments": [{"author": "Sam Lee", "body": "Started on the error banner component.", "days_ago": 5}]
+    },
+    {
+      "key": "SCRUM-102", "summary": "Authenticate payment API with SSO tokens", "issue_type": "Story",
+      "status": "Blocked", "status_category": "in_progress", "assignee": "Alex Kim", "reporter": "Morgan Diaz",
+      "priority": "Highest", "story_points": 8, "labels": ["backend", "security"],
+      "created_days_ago": 12, "updated_days_ago": 4, "blocked_since_days_ago": 4,
+      "description": "Validate SSO tokens on every payment API call.",
+      "links": [{"link_type": "Blocks", "linked_key": "SEC-40", "linked_summary": "Issue OAuth client for payment service", "linked_status_category": "todo", "blocks_this": true}],
+      "comments": [{"author": "Alex Kim", "body": "Blocked on SEC-40, security team has not issued the OAuth client yet.", "days_ago": 4}]
+    },
+    {
+      "key": "SCRUM-117", "summary": "Fraud check integration", "issue_type": "Story",
+      "status": "Blocked", "status_category": "in_progress", "assignee": "Priya Shah", "reporter": "Morgan Diaz",
+      "priority": "High", "story_points": 3, "labels": ["integration"],
+      "created_days_ago": 10, "updated_days_ago": 3, "flagged": true, "blocked_since_days_ago": 3,
+      "description": "Call the fraud scoring service before authorizing a charge.",
+      "comments": [{"author": "Priya Shah", "body": "Waiting for external fraud vendor to whitelist our IPs.", "days_ago": 3}]
+    },
+    {
+      "key": "SCRUM-130", "summary": "Saved cards / wallet support", "issue_type": "Story",
+      "status": "To Do", "status_category": "todo", "assignee": null, "reporter": "Morgan Diaz",
+      "priority": "Medium", "story_points": 8, "labels": ["payments"],
+      "created_days_ago": 4, "updated_days_ago": 4, "added_after_sprint_start": true,
+      "description": "Allow customers to save cards for future checkouts.",
+      "comments": []
+    },
+    {
+      "key": "SCRUM-131", "summary": "Checkout analytics events", "issue_type": "Task",
+      "status": "To Do", "status_category": "todo", "assignee": "Sam Lee", "reporter": "Morgan Diaz",
+      "priority": "Low", "story_points": 2, "labels": ["analytics"],
+      "created_days_ago": 12, "updated_days_ago": 8,
+      "description": "Track checkout funnel events.",
+      "comments": []
+    }
+  ]
+}
